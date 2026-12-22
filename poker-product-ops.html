@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>德州扑克产品运营作品集</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0f1110);--ink:light-dark(#1b1d1c,#ecefed);--mut:light-dark(#5d6461,#a5ada9);--ac:light-dark(#0f6e63,#5fd3c2);--acs:light-dark(#e4f3f0,#12302b);--ln:light-dark(#e3e1da,#2a2e2c);--card:light-dark(#fff,#161918);--wm:light-dark(#fff4e2,#2e2614);--wmi:light-dark(#8a5a00,#f4c76b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,h4{margin:0;line-height:1.2}
+a{color:var(--ac)}
+.w{max-width:1080px;margin:auto;padding:0 22px}
+.top{border-bottom:1px solid var(--ln);font-size:14px;color:var(--mut)}.top .w{display:flex;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+.top a{text-decoration:none;font-weight:700}
+header.hero{padding:64px 0 40px}
+.hero h1{font-size:clamp(30px,4.6vw,46px);font-weight:900;letter-spacing:.5px}
+.hero .line{font-size:18px;font-weight:700;color:var(--ac);margin-top:14px}
+.hero p{color:var(--mut);max-width:40em;margin:14px 0 0}
+.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:36px}
+.toc a{padding:14px 14px 4px 14px;text-decoration:none;color:var(--ink);border-right:1px solid var(--ln)}
+.toc a:first-child{padding-left:0}.toc a:last-child{border-right:0}
+.toc b{display:block;font-size:13px;color:var(--ac)}.toc span{font-weight:800}
+.toc small{display:block;color:var(--mut);font-size:13px;line-height:1.5;margin-top:4px}
+section.s{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:56px 0;border-top:1px solid var(--ln)}
+.side{position:sticky;top:20px;align-self:start}
+.side .num{font-size:56px;font-weight:900;color:var(--ac);line-height:1}
+.side h2{font-size:24px;font-weight:900;margin-top:10px}
+.side p{font-size:14px;color:var(--mut);margin:8px 0 0}
+.q{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 24px}
+.q em{font-style:normal;background:var(--acs);color:var(--ac);padding:0 4px;border-radius:4px}
+h3{font-size:15px;font-weight:800;color:var(--ac);margin:30px 0 12px;letter-spacing:.5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:20px}
+.card h4{font-size:18px;font-weight:900;margin-bottom:4px}
+.card .r{font-size:13px;color:var(--mut);margin-bottom:12px}
+.path{list-style:none;margin:0;padding:0;counter-reset:p}
+.path li{position:relative;padding:0 0 14px 34px;font-size:15px;counter-increment:p}
+.path li::before{content:counter(p);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--acs);color:var(--ac);font-size:12px;font-weight:800;display:grid;place-items:center}
+.path li::after{content:"";position:absolute;left:10.5px;top:26px;bottom:2px;width:1px;background:var(--ln)}
+.path li:last-child::after{display:none}.path li:last-child{padding-bottom:0}
+.path b{display:block}
+.rows{border-top:1px solid var(--ln)}
+.rows div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.rows b{font-weight:800}
+.flowline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:4px 0 0}
+.flowline div{background:var(--card);border:1px solid var(--ln);padding:14px;font-size:14px}
+.flowline div+div{border-left:0}
+.flowline div:first-child{border-radius:12px 0 0 12px}.flowline div:last-child{border-radius:0 12px 12px 0}
+.flowline b{display:block;color:var(--ac);font-size:13px;margin-bottom:4px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiers div{border-top:3px solid var(--ac);background:var(--card);padding:14px;border-radius:0 0 10px 10px;font-size:14px}
+.tiers b{display:block;font-size:16px;margin-bottom:4px}
+.moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mo{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:20px}
+.mo .t{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.mo .t b{font-size:18px;font-weight:900}.mo .t span{font-size:13px;color:var(--mut)}
+.mo ul{margin:0;padding-left:18px;font-size:14px}.mo li{margin-bottom:6px}
+.note{background:var(--wm);color:var(--wmi);border-radius:10px;padding:12px 16px;font-size:14px;margin-top:20px}
+.kpi{display:flex;flex-wrap:wrap;gap:8px}.kpi span{border:1px solid var(--ln);border-radius:99px;padding:4px 12px;font-size:13px;background:var(--card)}
+footer{border-top:1px solid var(--ln);color:var(--mut);font-size:13px;padding:18px 0 30px}
+@media(max-width:860px){section.s{grid-template-columns:1fr;gap:18px}.side{position:static}.pair,.moments,.tiers{grid-template-columns:1fr}.toc,.flowline{grid-template-columns:1fr 1fr}.flowline div{border:1px solid var(--ln)!important;border-radius:0!important}.rows div{grid-template-columns:1fr;gap:2px}.toc a{padding-left:0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span>产品运营作品</span><a href="./">← 返回目录</a></div></div>
+
+<main class="w">
+<header class="hero">
+  <h1>德州扑克产品运营作品集</h1>
+  <div class="line">找到流失的环节，再用产品把人留下来</div>
+  <p>以下四份为产品方案：用 AI 助手补上服务缺口，用神秘客解决牌局凑不满人，用平台币消耗设计扩充付费场景，并以长期同行调研作为规划依据。名称与数字均为示意。</p>
+  <nav class="toc">
+    <a href="#s1"><b>01</b><span>AI 助手</span><small>玩家与代理两条服务线</small></a>
+    <a href="#s2"><b>02</b><span>神秘客</span><small>平台神秘流量，补齐牌桌</small></a>
+    <a href="#s3"><b>03</b><span>平台币消耗设计</span><small>按牌局时间点规划付费</small></a>
+    <a href="#s4"><b>04</b><span>同行调研</span><small>VIP 体系与活动规划</small></a>
+  </nav>
+</header>
+
+<section class="s" id="s1">
+  <div class="side"><div class="num">01</div><h2>AI 助手</h2><p>不只回答问题，而是直接帮用户把事办完</p></div>
+  <div>
+    <p class="q">玩家要的是<em>打得更好</em>，代理要的是<em>少操心、多开局</em>。同一个助手，分两条服务线。</p>
+    <div class="pair">
+      <div class="card">
+        <h4>玩家线</h4><div class="r">从新手到常客</div>
+        <ol class="path">
+          <li><b>上手</b>首次登录简短导览，第一场陪同解说按钮与规则，牌局中不给出牌建议</li>
+          <li><b>EV 检视</b>散场后挑出期望值损失最大的几手，标示问题出在哪一轮、损失多少</li>
+          <li><b>弱点追踪</b>同类失误反复出现时自动归档，每周汇整成个人报告</li>
+          <li><b>回访</b>每日固定送出免费检视额度，养成散场后打开的习惯</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4>代理线</h4><div class="r">从新开桌到稳定经营</div>
+        <ol class="path">
+          <li><b>开张引导</b>按清单带完设定、邀请成员、第一次开桌，全部完成发放开张奖励</li>
+          <li><b>提前预警</b>开桌点数快用完、开桌失败、成员一周未上线时主动通知</li>
+          <li><b>一句话代办</b>开桌、补点数、查战绩直接在对话里完成，不用找页面</li>
+          <li><b>经营周报</b>每周给出开局数、活跃人数与冷清时段，并提出调整建议</li>
+        </ol>
+      </div>
+    </div>
+    <h3>付费设计</h3>
+    <div class="tiers">
+      <div><b>每日免费</b>固定额度，维持打开习惯</div>
+      <div><b>单次深度检视</b>逐轮分析与替代打法，低门槛首购</div>
+      <div><b>组合包与月卡</b>多手打包折扣，重度用户改订阅</div>
+    </div>
+    <h3>AI 能力三层</h3>
+    <div class="rows">
+      <div><b>1 AI 搜寻与回答</b>用自然语言提问，直接搜寻规则、玩法与操作说明并给出答案</div>
+      <div><b>2 达成操作</b>不只告诉用户去哪里点，而是直接帮你完成开桌、补点数、查战绩</div>
+      <div><b>3 数据 MCP</b>一句话查询数据，自动统整经营报表与玩家报告</div>
+    </div>
+    <div class="note">消费护栏：连续大输或深夜长时间游戏时暂停所有付费推荐；不推「翻本」话术，不做假倒计时；用户可自设消费上限，并明确告知助手为 AI。</div>
+  </div>
+</section>
+
+<section class="s" id="s2">
+  <div class="side"><div class="num">02</div><h2>神秘客</h2><p>平台神秘流量，帮新牌局凑齐人数</p></div>
+  <div>
+    <p class="q">新代理最常放弃的时刻，是<em>开了桌却等不到人</em>。神秘客是<em>平台神秘流量</em>：由平台从大厅在线玩家中导入，补进缺人的牌桌。</p>
+    <h3>运作方式</h3>
+    <div class="flowline">
+      <div><b>1 桌长发出召集</b>开桌后人数不足，一键发出神秘客召集</div>
+      <div><b>2 平台推送</b>平台神秘流量按级别与时段匹配，推送到缺人的牌桌</div>
+      <div><b>3 神秘客入座</b>神秘客依桌况入座，牌局即可开打</div>
+      <div><b>4 完成奖励</b>神秘客打满指定手数获得任务奖励</div>
+    </div>
+    <h3>神秘客等级</h3>
+    <div class="tiers">
+      <div><b>新进</b>报名即可加入，完成次数累积升级</div>
+      <div><b>常驻</b>入座率高者优先收到召集，奖励加成</div>
+      <div><b>王牌</b>可被代理指名邀请，并参加专属赛事</div>
+    </div>
+    <h3>代理端怎么用</h3>
+    <div class="rows">
+      <div><b>新桌扶持</b>新开张的代理有一定次数的免费召集，帮助度过前期</div>
+      <div><b>付费加速</b>免费次数用完后，可用平台币购买召集与大厅曝光</div>
+      <div><b>成长标签</b>按人数增速、活跃手数、牌局规模自动标记，表现好的代理获得更多曝光</div>
+      <div><b>阶段挑战</b>达成人数与手数目标，全员获得奖励，并解锁更高等级的神秘客</div>
+    </div>
+    <div class="note">规则：神秘客全部为真人玩家；同一玩家不能重复进入同一代理的召集，降低串通风险；同一张桌的召集间隔至少 2 分钟。</div>
+    <h3>观察指标</h3>
+    <div class="kpi"><span>召集成功开局率</span><span>平均等待时间</span><span>新代理 30 日留存</span><span>神秘客回访率</span><span>付费召集转化</span></div>
+  </div>
+</section>
+
+<section class="s" id="s3">
+  <div class="side"><div class="num">03</div><h2>平台币消耗设计</h2><p>不按功能分类，而是按玩家在牌局里的时间点找付费机会</p></div>
+  <div>
+    <p class="q">平台币如果只能用来开桌，买一次就够用很久。把付费点放进<em>坐下前、打牌中、等待时、散场后</em>四个时刻。</p>
+    <div class="moments">
+      <div class="mo"><div class="t"><b>坐下前</b><span>选桌与入座</span></div>
+        <ul><li>入场动画与座位外观</li><li>隐藏历史数据，以匿名身份入座</li><li>为代理的牌局购买大厅曝光</li></ul></div>
+      <div class="mo"><div class="t"><b>打牌中</b><span>关键一手</span></div>
+        <ul><li>全下后双方同意可多发一次公共牌，降低运气波动</li><li>全下时的专属音效与头像特效</li><li>临时离桌延长保留座位</li></ul></div>
+      <div class="mo"><div class="t"><b>等待时</b><span>弃牌后的空档</span></div>
+        <ul><li>竞猜下一张公共牌的花色</li><li>大赢家触发全桌抢红包</li><li>互动表情与道具</li></ul></div>
+      <div class="mo"><div class="t"><b>散场后</b><span>回顾与分享</span></div>
+        <ul><li>付费深度 EV 检视</li><li>自动生成精彩牌局短片并分享</li><li>月度消费达标解锁身份外框</li></ul></div>
+    </div>
+    <h3>代理端的消耗</h3>
+    <div class="rows">
+      <div><b>经营看板</b>月度活跃、服务费与投入产出比，可导出</div>
+      <div><b>沉睡召回</b>向一段时间未登录的成员发送回归礼</div>
+      <div><b>内部排行</b>设立手数榜与贡献榜，每周自动发奖</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="s4">
+  <div class="side"><div class="num">04</div><h2>同行调研</h2><p>长期实际参与牌局，持续追踪各家活动</p></div>
+  <div>
+    <p class="q">熟悉主流德州平台的 <em>VIP 体系与活动规划</em>，对 QQPoker、N8、HH、WPK 等平台有长期的活动调研与牌局参与。</p>
+    <h3>调研范围</h3>
+    <div class="rows">
+      <div><b>VIP 体系</b>等级门槛、保级与降级规则、各级权益与折扣设计</div>
+      <div><b>活动规划</b>新人首充、每日任务、节庆活动、保底赛与红包桌等长期活动的节奏与奖励结构</div>
+      <div><b>代理与桌长</b>开桌门槛、服务费与分润方式，代理的拉新与返利机制</div>
+      <div><b>付费与体验</b>充值入口、商城与道具、新手引导与客服承接</div>
+    </div>
+    <h3>调研怎么用</h3>
+    <div class="flowline">
+      <div><b>服务缺口</b>→ 01 AI 助手</div>
+      <div><b>开局凑不满</b>→ 02 神秘客</div>
+      <div><b>付费点单一</b>→ 03 平台币消耗</div>
+      <div><b>活动与 VIP</b>→ 规划活动与会员制度</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">平台、产品与名称均已匿名；本页为方案设计，内容不代表任何特定公司。</div></footer>
+</body>
+</html>
