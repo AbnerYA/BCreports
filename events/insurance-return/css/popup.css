@@ -1,0 +1,95 @@
+/* popups */
+.pop {
+  position: fixed;
+  z-index: 1000;
+  top: 0px;
+  left: 0px;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.98);
+  opacity: 1;
+  display: none;
+  overflow: hidden;
+}
+
+.pop-details {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  -webkit-transform: translateX(-50%) translateY(-50%);
+  transform: translateX(-50%) translateY(-50%);
+  width: calc(100% - 2rem);
+  z-index: 2;
+}
+
+#pop-rules .pop-details {
+  max-width: 450px;
+  width: 100%;
+}
+
+.rules-details {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
+  padding: 12% 14% 0 19%;
+}
+
+.rules-title {
+  color: #6c5e0c;
+  position: relative;
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 12%;
+  display: inline-block;
+  padding-left: 38px;
+}
+
+.rules-title:before {
+  content: '';
+  background: url(../images/icon-scroll.png) no-repeat;
+  width: 40px;
+  height: 30px;
+  position: absolute;
+  background-size: contain;
+  left: 0px;
+  top: 0px;
+}
+
+.pop ol li {
+  color: #942018;
+  font-weight: normal;
+}
+
+.rules-link a {
+  color: #942018;
+  font-weight: bold;
+}
+
+.close {
+  background: url(../images/close.png) no-repeat;
+  position: absolute;
+  top: -4%;
+  right: 5%;
+  width: 54px;
+  height: 56px;
+  background-size: contain;
+  opacity: 1;
+  cursor: pointer;
+  z-index: 100;
+}
+
+.clouds {
+  position: absolute;
+  top: 100%;
+  left: 3%;
+  width: 42%;
+}
+
+.pop-title {
+  position: absolute;
+  top: -5%;
+  left: 50%;
+  transform: translateX(-50%);
+}

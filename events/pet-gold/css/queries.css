@@ -1,0 +1,168 @@
+@media (max-width: 600px) {
+  .content {
+    background-position-y: 0px;
+  }
+
+  .games-container {
+    margin: 18% auto 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .title {
+    margin-top: 20%;
+    padding-right: 5%;
+  }
+
+  .title-img {
+    width: 60%;
+  }
+
+  .frame1,
+  .frame2 {
+    left: 5%;
+    bottom: -50%;
+    width: 40%;
+  }
+
+  .date-details:before {
+    width: 100px;
+  }
+
+  .date-details {
+    padding-left: 105px;
+  }
+  .sub {
+    height: 40px;
+    margin-bottom: 10px;
+  }
+
+  .table-container table tr th,
+  .table-container table tr th img {
+    height: 22px;
+  }
+
+  .table-container table tr td:nth-child(2),
+  .span-prize,
+  .span-fish {
+    font-size: 18px;
+  }
+
+  .span-prize {
+    padding-left: 46px;
+  }
+
+  .span-prize:before {
+    width: 38px;
+    height: 20px;
+  }
+
+  .span-fish:before {
+    width: 42px;
+    height: 35px;
+  }
+
+  .span-fish {
+    padding-left: 47px;
+  }
+
+  .table-container table tr th img {
+    margin-bottom: 5px;
+  }
+
+  .sub2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .click-rule {
+    width: 260px;
+  }
+
+  .rules-details {
+    padding: 19% 10% 0 14%;
+  }
+
+  .pop ol li {
+    line-height: 1;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 430px) {
+  .date-details {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .game {
+    width: 140px;
+  }
+
+  .slick-next {
+    right: -3.5%;
+  }
+
+  .slick-prev {
+    left: -8.5%;
+  }
+  .rules-details {
+    padding: 11% 10% 0 14%;
+  }
+}
+
+@media (max-width: 370px) {
+  .date-details {
+    font-size: 13px;
+    padding-left: 92px;
+  }
+
+  .date-details:before {
+    width: 90px;
+  }
+
+  .slick-next {
+    right: 5%;
+  }
+
+  .slick-prev {
+    left: 0.5%;
+  }
+
+  .table-container table tr th,
+  .table-container table tr th img {
+    height: 19px;
+  }
+
+  .rules-title {
+    margin-bottom: 7%;
+  }
+
+  .main-gold {
+    width: 27%;
+    top: -72%;
+  }
+
+  .rotate {
+    top: -260%;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .close {
+    top: 17%;
+    right: -10%;
+  }
+  .rules-details {
+    padding: 19% 10% 0 14%;
+  }
+
+  .pop ol li {
+    line-height: 1;
+    font-size: 15px;
+  }
+
+  #pop-rules .pop-details {
+    max-width: 445px;
+  }
+}

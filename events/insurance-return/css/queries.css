@@ -1,0 +1,55 @@
+@media (max-width: 500px) {
+  .games {
+    /* width: 90px; */
+    padding: 5px;
+  }
+
+  .games-date {
+    margin-bottom: 8px;
+  }
+
+  .games-img {
+    margin-bottom: 0px;
+  }
+}
+
+@media (max-width: 420px) {
+  /* .games {
+    width: 80px;
+  } */
+  .table-details table tr th {
+    font-size: 13px;
+  }
+  .date {
+    font-size: 15px;
+    left: 6px;
+  }
+
+  .pop ol li {
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 400px) {
+  .pop ol li {
+    font-size: 14px;
+  }
+
+  .date {
+    left: 0px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pop ol li {
+    font-size: 13px;
+  }
+  .games {
+    width: 75px;
+  }
+
+  .mid-games {
+    -ms-flex-wrap: wrap !important;
+    flex-wrap: wrap !important;
+  }
+}
