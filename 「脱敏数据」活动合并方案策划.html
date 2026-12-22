@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>活动 A × 活动 B｜核心合并改版优化方案</title>
+<style>
+:root{--bg:#0f172a;--paper:#1e293b;--ink:#f8fafc;--muted:#94a3b8;--line:#334155;--green:#34d399;--green2:#064e3b;--red:#f87171;--red2:#7f1d1d;--amber:#fbbf24;--amber2:#78350f;--blue:#38bdf8;--blue2:#1e3a8a;--gray:#1e293b;--shadow:0 20px 50px rgba(0,0,0,.3)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.6}.wrap{max-width:1160px;margin:auto;padding:28px 24px 64px}.top{display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px;margin-bottom:14px}.brand{font-weight:900;color:var(--blue);letter-spacing:.08em}.hero,section{background:var(--paper);border:1px solid var(--line);border-radius:20px}.hero{padding:40px;box-shadow:var(--shadow)}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:850;background:var(--blue2);color:var(--blue)}.tag.partial{background:var(--amber2);color:var(--amber)}.tag.block{background:var(--red2);color:var(--red)}h1{font-size:39px;line-height:1.16;letter-spacing:-.03em;margin:15px 0 9px;color:#fff}.lead{font-size:17px;color:#cbd5e1;max-width:920px;margin:0}.verdict{margin-top:25px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.5fr 1fr;gap:24px}.verdict h2{font-size:27px;margin:0 0 8px;color:var(--green)}.verdict p{margin:0;color:#cbd5e1}.ask{padding:18px;background:#0f172a;border:1px solid var(--line);border-radius:14px;color:#e2e8f0}.ask b{display:block;margin-bottom:7px;color:var(--blue)}.ask ul{margin:0;padding-left:19px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:21px}.kpi{border:1px solid var(--line);border-radius:14px;padding:16px;background:#0f172a}.kpi .lab{font-size:12px;color:var(--muted)}.kpi .num{font-size:26px;font-weight:900;line-height:1.2;margin:5px 0;color:#f8fafc}.kpi .note{font-size:12px;color:var(--muted)}.red{color:var(--red)}.green{color:var(--green)}
+.nav{position:sticky;top:0;z-index:4;margin:14px 0;padding:8px;background:rgba(15,23,42,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:13px;display:flex;gap:5px;overflow:auto}.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 10px;border-radius:8px}.nav a:hover{background:#334155;color:#fff}section{padding:30px;margin-top:18px;scroll-margin-top:72px}section h2{font-size:27px;letter-spacing:-.02em;margin:0 0 6px;color:#fff}.sub{color:var(--muted);margin:0 0 20px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.rule{padding:18px;border-top:3px solid var(--blue);background:#0f172a}.rule b{display:block;margin-bottom:5px}.rule p{margin:0;color:#cbd5e1;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{border:1px solid var(--line);border-radius:14px;padding:19px;background:#0f172a}.card h3{margin:0;font-size:17px;color:#fff}.card .big{font-size:28px;font-weight:900;margin:5px 0}.card p{margin:0;color:#cbd5e1}.callout{padding:15px 17px;border-radius:12px;background:#0f172a;color:#fff;margin-top:16px;border:1px solid var(--line)}.callout b{color:var(--blue)}.notice{padding:14px 16px;border:1px solid #78350f;background:#451a03;color:#fef08a;border-radius:12px;margin:15px 0}.notice.red{border-color:#7f1d1d;background:#450a0a;color:#fca5a5}.notice.blue{border-color:#1e40af;background:#172554;color:#93c5fd}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap;color:#e2e8f0}th{background:#0f172a;color:var(--muted);font-size:12px}td{font-size:14px}tbody tr:last-child td{border-bottom:0}.total td{font-weight:850;background:#0f172a}.newcell{background:rgba(52,211,153,.08)}.oldcell{background:#1e293b;color:var(--muted)}.badcell{color:var(--red);font-weight:850}.goodcell{color:var(--green);font-weight:850}
+.old-problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.problem-group{padding:17px;border:1px solid var(--line);border-radius:15px;background:#0f172a}.problem-group>h3{margin:0 0 4px;font-size:18px;color:#fff}.problem-group>.group-sub{margin:0 0 12px;color:var(--muted);font-size:13px}.problem-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.problem-cards .card{padding:14px}.problem-group.signin .problem-cards.signin-depth-layout{grid-template-columns:minmax(180px,.72fr) minmax(0,1.5fr);align-items:stretch}.signin-summary-stack{display:grid;grid-template-rows:1fr 1fr;gap:10px}.signin-depth-card{padding:14px!important;background:#1e3a8a!important;border:1px solid #3b82f6!important;border-top:4px solid var(--blue)!important}.signin-depth-card h4{color:#93c5fd!important}.depth-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.depth-cliff-badge{flex:0 0 auto;padding:3px 8px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:900}.depth-list{display:grid;gap:5px;margin-top:9px}.depth-row{display:grid;grid-template-columns:28px minmax(0,1fr) 52px 62px;gap:7px;align-items:center;font-size:11px}.depth-row.cliff{margin:0 -6px;padding:5px 6px;border:1px solid #991b1b;border-radius:8px;background:#450a0a}.depth-row.cliff b,.depth-row.cliff strong,.depth-row.cliff small{color:#fca5a5;font-weight:900}.depth-row.cliff .depth-track{background:#7f1d1d}.depth-row.cliff .depth-track span{background:linear-gradient(90deg,#f87171,#ef4444)}.depth-row b{color:#93c5fd}.depth-track{height:8px;overflow:hidden;border-radius:999px;background:#1e293b}.depth-track span{display:block;height:100%;min-width:4px;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#60a5fa)}.depth-row strong{text-align:right;color:#93c5fd;font-size:11px}.depth-row small{text-align:right;color:#94a3b8;font-size:10px}.depth-note{margin-top:9px!important;padding-top:8px;border-top:1px solid #3b82f6;color:#93c5fd!important;font-size:11px!important;font-weight:800}.problem-cards .card h4{margin:0 0 5px;font-size:13px;color:#fff}.problem-cards .card .big{font-size:24px}.problem-cards .card p{font-size:12px;color:#cbd5e1}
+.merge-reason{margin-top:18px;padding:20px;border:3px solid #3b82f6;border-radius:16px;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);box-shadow:0 0 0 5px rgba(59,130,246,.15),0 10px 24px rgba(0,0,0,.4)}.merge-reason h3{margin:0 0 12px;color:#fca5a5;font-size:21px}.merge-summary{margin-bottom:13px;padding:14px 16px;border-left:5px solid #ef4444;border-radius:10px;background:#451a03;color:#fef08a;font-size:16px;font-weight:750;line-height:1.65}.merge-summary strong{color:#fca5a5;font-weight:950}.merge-play-title{margin:0 0 9px;font-size:15px;font-weight:950;color:#38bdf8}.merge-play-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:11px}.merge-play-step{position:relative;padding:14px 13px 13px 42px;border:1px solid #334155;border-radius:11px;background:#1e293b}.merge-play-step .num{position:absolute;left:12px;top:13px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#3b82f6;color:#fff;font-size:12px;font-weight:950}.merge-play-step b{display:block;color:#f8fafc;font-size:14px}.merge-play-step p{margin:3px 0 0;color:#94a3b8;font-size:12px;line-height:1.5}.merge-payout{margin:0 0 12px;padding:10px 12px;border:1px dashed #475569;border-radius:10px;background:#0f172a;color:#e2e8f0;font-size:13px;font-weight:850;text-align:center}.merge-reason-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:11px}.merge-reason-item{padding:15px 16px;border:1px solid #334155;border-radius:12px;background:#1e293b}.merge-reason-item b{display:block;margin-bottom:4px;color:#38bdf8}.merge-reason-item p{margin:0;color:#cbd5e1;font-size:14px}.merge-reason-final{margin-top:11px;padding:12px 14px;border-radius:10px;background:#0f172a;color:#fff;font-weight:850}.merge-reason-final strong{color:#38bdf8}.activity-merge{margin-top:16px}.activity-merge-label{font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}.activity-merge-flow{display:grid;grid-template-columns:1fr 42px 1fr 70px 1.45fr;gap:10px;align-items:stretch}.activity-box{padding:18px;border:1px solid var(--line);border-radius:14px;background:#0f172a}.activity-box b{display:block;font-size:17px;margin-bottom:5px;color:#fff}.activity-box p{margin:0;color:#cbd5e1;font-size:14px}.activity-box.old{border-top:3px solid var(--red);background:#450a0a}.activity-box.old b{color:#fca5a5}.activity-box.new{border:2px solid #34d399;background:#064e3b}.activity-box.new b{color:#34d399;font-size:19px}.merge-symbol{display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:950;color:var(--muted)}.merge-symbol.arrow{color:var(--green)}
+.plan-intro{padding:18px;border:1px solid var(--line);border-radius:15px;background:#0f172a}.plan-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.plan-rule{padding:13px;border-radius:11px;background:#1e293b;border:1px solid var(--line)}.plan-rule b{display:block;color:var(--green);font-size:13px}.plan-rule span{font-size:13px;color:#cbd5e1}.ladder-wrap{overflow:auto}.ladder{min-width:720px;display:grid;grid-template-columns:120px repeat(7,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}.ladder>div{padding:11px 8px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#1e293b;color:#e2e8f0}.ladder>div:nth-child(8n){border-right:0}.ladder .label{text-align:left;font-weight:850;background:#0f172a}.ladder .dayhead{background:#064e3b;color:var(--green);font-weight:900}.plan-position{margin:13px 0 0;padding:11px 13px;border-radius:10px;background:#064e3b;color:#34d399}
+.foot{display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:12px;padding:18px 4px 0}
+@media(max-width:880px){.old-problem-grid{grid-template-columns:1fr}.verdict,.compare,.method-pair,.rebuild-options,.plan-flow,.ui-demo{grid-template-columns:1fr}.kpis,.four,.cards,.merge-logic{grid-template-columns:1fr 1fr}.activity-merge-flow{grid-template-columns:1fr 34px 1fr}.activity-box.new{grid-column:1/-1}.merge-symbol.arrow{grid-column:1/-1;min-height:28px;transform:rotate(90deg)}.ladder{min-width:720px}}
+@media(max-width:560px){.kpis,.four,.cards,.merge-logic,.problem-cards{grid-template-columns:1fr}.activity-merge-flow{grid-template-columns:1fr}.merge-symbol{min-height:28px}.merge-symbol.arrow{grid-column:auto}.top,.foot{flex-direction:column}h1{font-size:28px}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><div class="brand">PROJECT · STRATEGY DECISION REPORT</div><div>数据来源：内部数据＋历史运营记录｜模块一：日常签到｜模块二：周期权益卡</div></div>
+<header class="hero" id="summary">
+  <h1>活动 A × 活动 B｜核心合并改版优化方案<br>权益返还按周期照常发放，业务指标达标解锁签到奖励</h1>
+  <p class="lead">新方案内容：权益卡缩为标准单一档，日常返还不绑定业务指标；每日完成指定有效业务量即可解锁当日签到奖励，达标后可在同一入口统一领取两项回馈。</p>
+  <div class="verdict">
+    <div><h2>结论：采用「标准权益卡＋签到奖励绑定每日业务指标」。</h2><p><strong>主要诉求：</strong>透过前置锁定周期资格，再以每日业务指标推动用户回访；将原本分散的两个模块整合成单一入口。签到奖励由浅入深递增，强化后段完成动机。</p></div>
+    <aside class="ask"><b>奖励判定规则</b><ul><li>权益返还：按7天周期照常领取，不绑定业务量指标</li><li>签到奖励：每日独立判定指定有效业务量达标情况</li><li>未达标仅影响当日签到奖励；权益返还不受影响</li></ul></aside>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="lab">权益卡门槛</div><div class="num">标准档</div><div class="note">购买后开启7天周期</div></div>
+    <div class="kpi"><div class="lab">签到解锁指标</div><div class="num">指定额度</div><div class="note">仅用于解锁签到奖励</div></div>
+    <div class="kpi"><div class="lab">签到奖励合计</div><div class="num green">阶梯递增</div><div class="note">由浅入深稳步提高</div></div>
+    <div class="kpi"><div class="lab">7天全达标最高总回馈</div><div class="num green">综合收益</div><div class="note">权益返还＋签到奖励</div></div>
+  </div>
+</header>
+<nav class="nav screen"><a href="#summary">结论</a><a href="#method">新旧差异</a><a href="#problem">问题证据</a><a href="#weekly">每日配置与机制</a><a href="#impact">验收目标</a><a href="#appendix">历史附录</a></nav>
+
+<section id="method">
+<h2>一、新旧活动办法对比</h2>
+  <div class="activity-merge">
+    <div class="activity-merge-label">旧版｜两个独立模块、独立入口</div>
+    <div class="activity-merge-flow">
+      <div class="activity-box old"><b>旧模块 A｜日常签到</b><p>每日达到储值门槛后领取签到奖励。</p></div>
+      <div class="merge-symbol">＋</div>
+      <div class="activity-box old"><b>旧模块 B｜周期权益卡</b><p>购卡后立即返还，随后连续7天每日领取。</p></div>
+      <div class="merge-symbol arrow">→</div>
+      <div class="activity-box new"><b>新版｜合并为一个核心模块</b><p><strong>标准权益卡 × 日常签到合并</strong><br>权益返还按周期照常领取；每日完成指定有效业务量后，解锁当日签到奖励。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <h2>二、两个旧模块各自的经营痛点</h2>
+  <div class="old-problem-grid">
+    <div class="problem-group signin">
+      <h3>旧模块 A｜日常签到</h3><p class="group-sub">有人参与，但未形成长效连续回访。</p>
+      <div class="problem-cards signin-depth-layout">
+        <div class="signin-summary-stack">
+          <div class="card bad"><h4>首日预算占比</h4><div class="big">63.0%</div><p>D1发放量占7天签到总预算大宗，存在前端过重现象。</p></div>
+          <div class="card bad"><h4>首日参与基数</h4><div class="big">高基数</div><p>以下D1–D7完成率统一以D1领取用户为分母基准。</p></div>
+        </div>
+        <div class="card signin-depth-card">
+          <div class="depth-title"><h4>D1–D7逐日完成率</h4><span class="depth-cliff-badge">D1→D2 明显下滑</span></div>
+          <div class="depth-list">
+            <div class="depth-row"><b>D1</b><span class="depth-track"><span style="width:100%"></span></span><strong>100.00%</strong><small>基准</small></div>
+            <div class="depth-row cliff"><b>D2</b><span class="depth-track"><span style="width:14.56%"></span></span><strong>14.56%</strong><small>大幅回落</small></div>
+            <div class="depth-row"><b>D3</b><span class="depth-track"><span style="width:5.20%"></span></span><strong>5.20%</strong><small>平稳递减</small></div>
+            <div class="depth-row"><b>D4</b><span class="depth-track"><span style="width:2.66%"></span></span><strong>2.66%</strong><small>持续消耗</small></div>
+            <div class="depth-row"><b>D5</b><span class="depth-track"><span style="width:1.65%"></span></span><strong>1.65%</strong><small>低位运行</small></div>
+            <div class="depth-row"><b>D6</b><span class="depth-track"><span style="width:0.95%"></span></span><strong>0.95%</strong><small>核心用户</small></div>
+            <div class="depth-row"><b>D7</b><span class="depth-track"><span style="width:0.67%"></span></span><strong>0.67%</strong><small>高阶留存</small></div>
+          </div>
+          <p class="depth-note">最终完整走完7天的比例较低，首日获取后流失率明显。</p>
+        </div>
+      </div>
+      <div class="problem-conclusion"><strong>结论：</strong>日常签到具备基础流量，但缺乏长线绑定；改版核心在于将首日参与转化为连续回访与业务贡献。</div>
+    </div>
+    <div class="problem-group weekcard">
+      <h3>旧模块 B｜周期权益卡</h3><p class="group-sub"><strong>问题：整体覆盖面偏小，未能有效独立拓展泛用户。</strong></p>
+      <div class="problem-cards">
+        <div class="card good"><h4>首个周期领满7天</h4><div class="big">59.0%</div><p>购卡用户中，多数能完整领取7天全部奖励，完赛率健康。</p></div>
+        <div class="card critical"><h4>非签到用户仅占</h4><div class="big">极低比重</div><p>绝大多数权益卡用户同时也是日常签到的参与者。</p></div>
+        <div class="card critical"><h4>整体大盘覆盖率</h4><div class="big">偏低</div><p>独立入口的整体规模相对全盘活跃用户占比较小。</p></div>
+        <div class="card insight"><h4>用户群体高度重叠</h4><div class="big">96.2%</div><p>权益卡用户与签到用户高度重合，具备极强的合并基础。</p></div>
+      </div>
+      <div class="problem-conclusion"><strong>结论：</strong>权益卡完赛率高，但独立入口流量受限。通过与签到合并，可直接借助签到的大盘流量放大触达。</div>
+    </div>
+  </div>
+  <div class="merge-reason">
+    <h3>核心优化思路与玩法设计</h3>
+    <div class="merge-reason-grid">
+      <div class="merge-reason-item"><b>合并的可行性</b><p>高达 96.2% 的权益卡用户同时参与日常签到，且两项活动周期完全一致（均为7天），重合度极高。</p></div>
+      <div class="merge-reason-item"><b>合并的业务价值</b><p>借力签到的大盘流量与日常业务任务，提升权益卡的吸引力与整体留存，同时更精准地控制整体补贴成本。</p></div>
+    </div>
+    <div class="merge-reason-final"><strong>一句话策略：</strong>用户获取权益卡后，基础返还每日正常领取；完成指定每日业务量，即可叠加领取签到奖励。</div>
+    <div class="merge-summary">采用阶梯递增式签到奖励设计，强化中后段激励；将原先单一的储值门槛调整为<strong>每日有效业务量判定</strong>，并以<strong>标准权益卡</strong>作为统一入口。基础返还与签到奖励双轨并行，达标即可在同一界面统一回收。</div>
+    <div class="merge-play-title">用户参与路径极简，仅需四步：</div>
+    <div class="merge-play-flow">
+      <div class="merge-play-step"><span class="num">1</span><b>获取权益资格</b><p>购买并启用权益卡，开启从启用日起算的7天服务周期。</p></div>
+      <div class="merge-play-step"><span class="num">2</span><b>基础返还日常领</b><p>权益返还按周期正常发放，不与额外业务指标绑定。</p></div>
+      <div class="merge-play-step"><span class="num">3</span><b>达成指标解锁签到</b><p>完成每日指定有效业务量，即可解锁当日签到奖励。</p></div>
+      <div class="merge-play-step"><span class="num">4</span><b>达标统一领双奖</b><p>达标可一次性领取双重奖励；未达标不影响基础返还。</p></div>
+    </div>
+    <div class="merge-payout">当日业务量达标后，可享「基础返还 ＋ 签到奖励」双重叠加收益，7天形成稳定回馈闭环。</div>
+  </div>
+</section>
+
+<section id="weekly">
+  <h2>三、每日配置与机制设计</h2>
+  <p class="sub">权益返还免除指标限制每日直领；签到奖励则对应每日指定有效业务量的达成情况。</p>
+  <div class="plan-intro">
+    <div class="plan-flow">
+      <div class="plan-rule"><b>阶段一：资格准入</b><span>完成标准权益卡获取，启动7天周期。</span></div>
+      <div class="plan-rule"><b>阶段二：基础回馈</b><span>权益返还正常按天发放，保障用户基础体验。</span></div>
+      <div class="plan-rule"><b>阶段三：业务激励</b><span>完成每日有效业务量，叠加解锁阶梯签到奖励。</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <h2>四、改版后预估与验收目标</h2>
+<div class="table-wrap" style="margin-top:15px"><table><thead><tr><th>核心经营指标</th><th>历史实际基准</th><th>改版后预估／验收目标</th><th>预期变动方向</th><th>管理层一眼判断</th></tr></thead><tbody>
+    <tr><td><strong>D1→D2 续做率</strong></td><td>14.56%</td><td>25%–30%</td><td class="goodcell">显著提升 (+10~15pt)</td><td>有效修复首日流失断点</td></tr>
+    <tr><td><strong>7天完整完赛率</strong></td><td>0.67%</td><td>3%–5%</td><td class="goodcell">大幅提升</td><td>以周期锁定与阶梯奖励拉动长线黏性</td></tr>
+    <tr><td><strong>人均7天有效业务量</strong></td><td>基础基准</td><td>预期增幅显著</td><td class="goodcell">+33.6% 目标区间</td><td>通过每日业务量判定提升活跃深度</td></tr>
+    <tr class="newcell"><td><strong>人均平台净收益</strong></td><td>历史基准</td><td>稳步增长</td><td class="goodcell">+21.3% 预估空间</td><td>兼顾用户黏性与平台健康的良性循环</td></tr>
+  </tbody></table></div>
+  <div class="notice blue"><strong>数字化改版目标：</strong>将 D1→D2 续做率先拉升至 25%–30%，7天完赛率推高至 3%–5%；周期内人均有效业务量较历史提升 33.6% 以上。以上为改版后阶段性验收目标。</div>
+</section>
+
+<section id="appendix">
+  <h2>附录｜历史运营数据与旧规则参考</h2>
+<div class="table-wrap"><table><thead><tr><th>营运维度</th><th>参与规模</th><th>覆盖率</th><th>D7 充值基准</th><th>D7 提现基准</th><th>D7 净储值</th><th>D7 有效业务量</th><th>一眼判断</th></tr></thead><tbody>
+      <tr><td>全盘大盘活跃用户</td><td>大盘基数</td><td>100%</td><td>参考基准</td><td>参考基准</td><td>平稳</td><td>基础盘</td><td>全盘运营基准</td></tr>
+      <tr class="newcell"><td><strong>权益卡独立参与用户</strong></td><td>精细化群体</td><td class="risk"><strong>占比偏小</strong></td><td>高价值区间</td><td>高价值区间</td><td>正向</td><td>活跃度高</td><td><strong>用户价值极高，但独立规模受限</strong></td></tr>
+    </tbody></table></div>
+  <div class="notice blue"><strong>经营洞察：</strong>权益卡活跃用户在各项核心业务贡献上显著高于大盘平均水平。痛点不在于用户质量，而在于独立入口未能覆盖更广泛的大盘群体。两相合并可完美解决流量触达不足的问题。</div>
+</section>
+<footer class="foot"><span>Source：项目运营数据汇总 ＋ 方案优化简报 ＋ 历史奖励执行记录。</span><span>Updated 2026/07/23 · Internal Strategy Team</span></footer>
+</div>
+</body>
+</html>
