@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多渠道买量复盘</title>
+<style>
+:root{color-scheme:light;--paper:#f6f1e7;--ink:#22201c;--mut:#6b655b;--line:#d9d0bf;--red:#b4432c;--olive:#56663a;--sand:#ebe3d2;--card:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Noto Serif SC","Songti SC","Noto Sans SC",serif}
+.w{max-width:960px;margin:auto;padding:0 24px}
+.bar{font:13px/1 "Noto Sans SC",sans-serif;color:var(--mut);border-bottom:1px solid var(--line)}.bar .w{display:flex;justify-content:space-between;padding:14px 24px}
+.bar a{color:var(--red);text-decoration:none;font-weight:700}
+header{padding:60px 0 30px;border-bottom:3px double var(--line)}
+.eyebrow{font:700 13px/1 "Noto Sans SC",sans-serif;letter-spacing:3px;color:var(--red)}
+h1{font-size:clamp(30px,5vw,48px);margin:14px 0 10px;line-height:1.2}
+.dek{font-size:18px;color:var(--mut);max-width:34em;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:34px 0 0;border-top:1px solid var(--ink)}
+.stats div{padding:16px 14px 0 0}
+.stats b{display:block;font:800 30px/1.1 "Noto Sans SC",sans-serif}
+.stats span{font:13px/1.5 "Noto Sans SC",sans-serif;color:var(--mut)}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+h2{font-size:26px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 24px;font-size:15px}
+.share{font-family:"Noto Sans SC",sans-serif;font-size:14px}
+.share .row{display:grid;grid-template-columns:8.5em 1fr 4.5em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.share .lg{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-bottom:8px}
+.share .lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:middle}
+.tr{display:grid;gap:4px}
+.tr div{height:9px;border-radius:2px}
+.s{background:var(--mut)}.r{background:var(--red)}
+.share .v{text-align:right;font-weight:700;color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);padding:22px}
+.card .k{font:700 12px/1 "Noto Sans SC",sans-serif;letter-spacing:2px;color:var(--olive)}
+.card h3{font-size:20px;margin:8px 0 10px}
+.card p{margin:0;font-size:15px}
+.card .ch{font:13px/1.6 "Noto Sans SC",sans-serif;color:var(--mut);margin-top:10px}
+table{width:100%;border-collapse:collapse;font:14px/1.5 "Noto Sans SC",sans-serif}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:700;border-bottom:1px solid var(--ink);padding:8px 6px}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--sand)}
+.issues{counter-reset:i;list-style:none;margin:0;padding:0}
+.issues li{counter-increment:i;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:18px 0;border-bottom:1px solid var(--line)}
+.issues li::before{content:counter(i,decimal-leading-zero);font:800 22px/1 "Noto Sans SC",sans-serif;color:var(--red)}
+.issues b{display:block;font-size:17px;margin-bottom:4px}
+.issues p{margin:2px 0;font-size:15px}.issues em{font-style:normal;color:var(--olive);font-weight:700}
+footer{font:13px/1.6 "Noto Sans SC",sans-serif;color:var(--mut);padding:22px 0 40px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.share .row{grid-template-columns:6.5em 1fr 4em}table{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w"><span>投放复盘 · 渠道篇</span><a href="./">← 返回目录</a></div></div>
+<main class="w">
+<header>
+  <div class="eyebrow">CHANNEL REVIEW</div>
+  <h1>多渠道买量复盘</h1>
+  <p class="dek">国内 3 个、海外 3 个渠道的消耗、激活与注册对账，及后续预算分配。</p>
+  <div class="stats">
+    <div><b>≈ ¥109 万</b><span>总投放（海外按统一汇率折算）</span></div>
+    <div><b>≈ 22 万</b><span>激活／下载</span></div>
+    <div><b>≈ 1.0 万</b><span>注册</span></div>
+    <div><b>≈ 72%</b><span>注册来自国内渠道</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>消耗占比 vs 注册占比</h2>
+  <p class="sub">灰：消耗占比；红：注册占比。红长于灰，即单位预算产出较高。</p>
+  <div class="share">
+    <div class="lg"><span><i class="s"></i>消耗占比</span><span><i class="r"></i>注册占比</span></div>
+    <div class="row"><span>国内搜索</span><div class="tr"><div class="s" style="width:48%"></div><div class="r" style="width:62%"></div></div><span class="v">62%</span></div>
+    <div class="row"><span>海外视频平台</span><div class="tr"><div class="s" style="width:21%"></div><div class="r" style="width:13%"></div></div><span class="v">13%</span></div>
+    <div class="row"><span>海外搜索</span><div class="tr"><div class="s" style="width:17%"></div><div class="r" style="width:7%"></div></div><span class="v">7%</span></div>
+    <div class="row"><span>海外社交</span><div class="tr"><div class="s" style="width:8%"></div><div class="r" style="width:7%"></div></div><span class="v">7%</span></div>
+    <div class="row"><span>国内视频平台 A</span><div class="tr"><div class="s" style="width:4%"></div><div class="r" style="width:9%"></div></div><span class="v">9%</span></div>
+    <div class="row"><span>国内视频平台 B</span><div class="tr"><div class="s" style="width:2%"></div><div class="r" style="width:1.5%"></div></div><span class="v">1.5%</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>渠道定位</h2>
+  <p class="sub">按获客规模与转化质量分类。</p>
+  <div class="cards">
+    <div class="card"><div class="k">规模盘</div><h3>国内搜索</h3><p>消耗占比 48%，注册占比 62%；激活成本稳定，承担主要获客量。</p><div class="ch">激活成本约 ¥9 ／ 注册转化 11%</div></div>
+    <div class="card"><div class="k">低价破圈</div><h3>海外视频平台</h3><p>下载成本最低；注册转化 1%，流失集中在注册环节。</p><div class="ch">下载成本约 $0.2 ／ 注册转化 1%</div></div>
+    <div class="card"><div class="k">高转化精耕</div><h3>国内视频平台 A、海外社交</h3><p>量级有限，注册转化 26%–39%，控量投放。</p><div class="ch">注册转化 26%–39%</div></div>
+    <div class="card"><div class="k">意图承接</div><h3>海外搜索</h3><p>搜索意图明确，单价偏高，作为海外补量。</p><div class="ch">注册成本约 $34</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>成本明细</h2>
+  <p class="sub">海外渠道按统一汇率折算人民币。</p>
+  <table>
+    <tr><th>渠道</th><th>激活／下载成本</th><th>注册成本</th><th>折合人民币</th><th>注册转化</th></tr>
+    <tr class="hl"><td>国内搜索</td><td class="n">¥9.4</td><td class="n">¥84</td><td class="n">¥84</td><td class="n">11.2%</td></tr>
+    <tr><td>国内视频平台 A</td><td class="n">¥17.2</td><td class="n">¥44</td><td class="n">¥44</td><td class="n">39.2%</td></tr>
+    <tr><td>国内视频平台 B</td><td class="n">¥42.9</td><td class="n">¥120</td><td class="n">¥120</td><td class="n">35.7%</td></tr>
+    <tr><td>海外社交</td><td class="n">$4.4</td><td class="n">$17</td><td class="n">¥123</td><td class="n">25.7%</td></tr>
+    <tr><td>海外视频平台</td><td class="n">$0.23</td><td class="n">$24</td><td class="n">¥172</td><td class="n">1.0%</td></tr>
+    <tr><td>海外搜索</td><td class="n">$1.4</td><td class="n">$34</td><td class="n">¥246</td><td class="n">4.2%</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>问题与对策</h2>
+  <ol class="issues">
+    <li><div><b>国内搜索</b><p>开户审核耗时长，拖慢起量；投放期间受平台风控与处罚影响，预算承接可能中断。</p><p><em>对策</em>　提高与现有代理的对接频率，并新增合作代理开设备用账户，降低单一主体的政策风险。</p></div></li>
+    <li><div><b>海外搜索</b><p>账户稳定性不足，账户中断后投放模型需重新学习，成本随之波动；素材与落地页审核要求严格。</p><p><em>对策</em>　规范素材与落地页的送审流程，提前储备多组海外账户，账户中断时可立即切换、不影响投放节奏。</p></div></li>
+    <li><div><b>海外视频平台／海外社交</b><p>海外手机验证码延迟或送达失败，多语言客服承接不稳定，大量下载流量在注册首屏流失。</p><p><em>对策</em>　推动产研接入备用国际短信网关，上线第三方一键授权登录；同时规范多语言客服排班与自动应答话术。</p></div></li>
+    <li><div><b>国内视频平台 A</b><p>回传与追踪数据口径存在偏差，转化数据不准确，限制放量判断。</p><p><em>对策</em>　先校准数据回传链路，确认口径一致后再增加预算。</p></div></li>
+    <li><div><b>国内视频平台 B</b><p>账户封停频率高，开户资质消耗过快，无法长期稳定放量。</p><p><em>对策</em>　暂不追加大额测试预算。</p></div></li>
+  </ol>
+</section>
+</main>
+<footer><div class="w">渠道名称以类型代称，数字经四舍五入处理。</div></footer>
+</body>
+</html>
