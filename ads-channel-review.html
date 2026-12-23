@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>多渠道买量复盘</title>
 <style>
-:root{color-scheme:light;--paper:#f6f1e7;--ink:#22201c;--mut:#6b655b;--line:#d9d0bf;--red:#b4432c;--olive:#56663a;--sand:#ebe3d2;--card:#fffdf8}
+:root{color-scheme:light;--paper:#f6f1e7;--ink:#22201c;--mut:#6b655b;--line:#d9d0bf;--red:#b4432c;--olive:#56663a;--sand:#ebe3d2;--card:#fffdf8;--blue:#2f6fa8;--gold:#b9821a;--teal:#1f8a78;--good:#1f8a5a;--bad:#c0392b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Noto Serif SC","Songti SC","Noto Sans SC",serif}
 .w{max-width:960px;margin:auto;padding:0 24px}
@@ -47,6 +47,15 @@ tr.hl td{background:var(--sand)}
 .issues b{display:block;font-size:17px;margin-bottom:4px}
 .issues p{margin:2px 0;font-size:15px}.issues em{font-style:normal;color:var(--olive);font-weight:700}
 .chart{margin-top:28px;background:var(--card);border:1px solid var(--line);padding:18px 18px 8px}.chart svg{width:100%;height:auto;display:block}.clg{display:flex;gap:20px;font:12px "Noto Sans SC",sans-serif;color:var(--mut)}.clg i{display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle}.clg i.dash{background:repeating-linear-gradient(90deg,#56663a 0 6px,transparent 6px 10px)}.cnote{font:12px "Noto Sans SC",sans-serif;color:var(--mut);margin:4px 0 6px}
+.stats div:nth-child(1) b{color:var(--red)}.stats div:nth-child(2) b{color:var(--blue)}.stats div:nth-child(3) b{color:var(--teal)}.stats div:nth-child(4) b{color:var(--gold)}
+.stats div{border-top:4px solid transparent}.stats div:nth-child(1){border-color:var(--red)}.stats div:nth-child(2){border-color:var(--blue)}.stats div:nth-child(3){border-color:var(--teal)}.stats div:nth-child(4){border-color:var(--gold)}
+.card{border-top:4px solid var(--rc)}.card .k{display:inline-block;color:#fff;background:var(--rc);padding:3px 8px;border-radius:3px}
+.card .ch b{color:var(--rc);font-size:15px}
+.share .v.up{color:var(--good)}.share .v.dn{color:var(--bad)}
+.share .row .d{font-size:12px;font-weight:700;margin-left:6px}
+td.g{color:var(--good);font-weight:800}td.b{color:var(--bad);font-weight:800}
+.issues em{background:var(--olive);color:#fff;padding:1px 8px;border-radius:3px;font-size:13px}
+.issues li:nth-child(1)::before{color:var(--red)}.issues li:nth-child(2)::before{color:var(--gold)}.issues li:nth-child(3)::before{color:var(--blue)}.issues li:nth-child(4)::before,.issues li:nth-child(5)::before{color:var(--teal)}
 footer{font:13px/1.6 "Noto Sans SC",sans-serif;color:var(--mut);padding:22px 0 40px}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.share .row{grid-template-columns:6.5em 1fr 4em}table{font-size:12px}}
 </style>
@@ -70,13 +79,13 @@ footer{font:13px/1.6 "Noto Sans SC",sans-serif;color:var(--mut);padding:22px 0 4
   <h2>消耗占比 vs 注册占比</h2>
   <p class="sub">灰：消耗占比；红：注册占比。红长于灰，即单位预算产出较高。</p>
   <div class="share">
-    <div class="lg"><span><i class="s"></i>消耗占比</span><span><i class="r"></i>注册占比</span></div>
-    <div class="row"><span>国内搜索</span><div class="tr"><div class="s" style="width:48%"></div><div class="r" style="width:62%"></div></div><span class="v">62%</span></div>
-    <div class="row"><span>海外视频平台</span><div class="tr"><div class="s" style="width:21%"></div><div class="r" style="width:13%"></div></div><span class="v">13%</span></div>
-    <div class="row"><span>海外搜索</span><div class="tr"><div class="s" style="width:17%"></div><div class="r" style="width:7%"></div></div><span class="v">7%</span></div>
-    <div class="row"><span>海外社交</span><div class="tr"><div class="s" style="width:8%"></div><div class="r" style="width:7%"></div></div><span class="v">7%</span></div>
-    <div class="row"><span>国内视频平台 A</span><div class="tr"><div class="s" style="width:4%"></div><div class="r" style="width:9%"></div></div><span class="v">9%</span></div>
-    <div class="row"><span>国内视频平台 B</span><div class="tr"><div class="s" style="width:2%"></div><div class="r" style="width:1.5%"></div></div><span class="v">1.5%</span></div>
+    <div class="lg"><span><i class="s"></i>消耗占比</span><span><i class="r"></i>注册占比</span><span style="color:var(--good);font-weight:700">绿：注册占比高于消耗占比</span><span style="color:var(--bad);font-weight:700">红：注册占比低于消耗占比</span></div>
+    <div class="row"><span>国内搜索</span><div class="tr"><div class="s" style="width:48%"></div><div class="r" style="width:62%"></div></div><span class="v up">62%</span></div>
+    <div class="row"><span>海外视频平台</span><div class="tr"><div class="s" style="width:21%"></div><div class="r" style="width:13%"></div></div><span class="v dn">13%</span></div>
+    <div class="row"><span>海外搜索</span><div class="tr"><div class="s" style="width:17%"></div><div class="r" style="width:7%"></div></div><span class="v dn">7%</span></div>
+    <div class="row"><span>海外社交</span><div class="tr"><div class="s" style="width:8%"></div><div class="r" style="width:7%"></div></div><span class="v dn">7%</span></div>
+    <div class="row"><span>国内视频平台 A</span><div class="tr"><div class="s" style="width:4%"></div><div class="r" style="width:9%"></div></div><span class="v up">9%</span></div>
+    <div class="row"><span>国内视频平台 B</span><div class="tr"><div class="s" style="width:2%"></div><div class="r" style="width:1.5%"></div></div><span class="v dn">1.5%</span></div>
   </div>
 </section>
 
@@ -84,24 +93,24 @@ footer{font:13px/1.6 "Noto Sans SC",sans-serif;color:var(--mut);padding:22px 0 4
   <h2>渠道定位</h2>
   <p class="sub">按获客规模与转化质量分类。</p>
   <div class="cards">
-    <div class="card"><div class="k">规模盘</div><h3>国内搜索</h3><p>消耗占比 48%，注册占比 62%；激活成本稳定，承担主要获客量。</p><div class="ch">激活成本约 ¥9 ／ 注册转化 11%</div></div>
-    <div class="card"><div class="k">低价破圈</div><h3>海外视频平台</h3><p>下载成本最低；注册转化 1%，流失集中在注册环节。</p><div class="ch">下载成本约 $0.2 ／ 注册转化 1%</div></div>
-    <div class="card"><div class="k">高转化精耕</div><h3>国内视频平台 A、海外社交</h3><p>量级有限，注册转化 26%–39%，控量投放。</p><div class="ch">注册转化 26%–39%</div></div>
-    <div class="card"><div class="k">意图承接</div><h3>海外搜索</h3><p>搜索意图明确，单价偏高，作为海外补量。</p><div class="ch">注册成本约 $34</div></div>
+    <div class="card" style="--rc:var(--red)"><div class="k">规模盘</div><h3>国内搜索</h3><p>消耗占比 48%，注册占比 62%；激活成本稳定，承担主要获客量。</p><div class="ch">激活成本约 <b>¥9</b> ／ 注册转化 <b>11%</b></div></div>
+    <div class="card" style="--rc:var(--blue)"><div class="k">低价破圈</div><h3>海外视频平台</h3><p>下载成本最低；注册转化 1%，流失集中在注册环节。</p><div class="ch">下载成本约 <b>$0.2</b> ／ 注册转化 <b>1%</b></div></div>
+    <div class="card" style="--rc:var(--teal)"><div class="k">高转化精耕</div><h3>国内视频平台 A、海外社交</h3><p>量级有限，注册转化 26%–39%，控量投放。</p><div class="ch">注册转化 <b>26%</b>–<b>39%</b></div></div>
+    <div class="card" style="--rc:var(--gold)"><div class="k">意图承接</div><h3>海外搜索</h3><p>搜索意图明确，单价偏高，作为海外补量。</p><div class="ch">注册成本约 <b>$34</b></div></div>
   </div>
 </section>
 
 <section>
   <h2>成本明细</h2>
-  <p class="sub">海外渠道按统一汇率折算人民币。</p>
+  <p class="sub">海外渠道按统一汇率折算人民币。<span style="color:var(--good);font-weight:700">绿</span>为同列最优，<span style="color:var(--bad);font-weight:700">红</span>为同列最差。</p>
   <table>
     <tr><th>渠道</th><th>激活／下载成本</th><th>注册成本</th><th>折合人民币</th><th>注册转化</th></tr>
-    <tr class="hl"><td>国内搜索</td><td class="n">¥9.4</td><td class="n">¥84</td><td class="n">¥84</td><td class="n">11.2%</td></tr>
-    <tr><td>国内视频平台 A</td><td class="n">¥17.2</td><td class="n">¥44</td><td class="n">¥44</td><td class="n">39.2%</td></tr>
-    <tr><td>国内视频平台 B</td><td class="n">¥42.9</td><td class="n">¥120</td><td class="n">¥120</td><td class="n">35.7%</td></tr>
+    <tr class="hl"><td>国内搜索</td><td class="n g">¥9.4</td><td class="n">¥84</td><td class="n">¥84</td><td class="n">11.2%</td></tr>
+    <tr><td>国内视频平台 A</td><td class="n">¥17.2</td><td class="n">¥44</td><td class="n g">¥44</td><td class="n g">39.2%</td></tr>
+    <tr><td>国内视频平台 B</td><td class="n b">¥42.9</td><td class="n">¥120</td><td class="n">¥120</td><td class="n">35.7%</td></tr>
     <tr><td>海外社交</td><td class="n">$4.4</td><td class="n">$17</td><td class="n">¥123</td><td class="n">25.7%</td></tr>
-    <tr><td>海外视频平台</td><td class="n">$0.23</td><td class="n">$24</td><td class="n">¥172</td><td class="n">1.0%</td></tr>
-    <tr><td>海外搜索</td><td class="n">$1.4</td><td class="n">$34</td><td class="n">¥246</td><td class="n">4.2%</td></tr>
+    <tr><td>海外视频平台</td><td class="n g">$0.23</td><td class="n">$24</td><td class="n">¥172</td><td class="n b">1.0%</td></tr>
+    <tr><td>海外搜索</td><td class="n">$1.4</td><td class="n">$34</td><td class="n b">¥246</td><td class="n">4.2%</td></tr>
   </table>
   <div class="chart">
     <div class="clg"><span><i style="background:#b4432c"></i>注册成本（人民币，左轴）</span><span><i class="dash"></i>注册转化（右轴）</span></div>
